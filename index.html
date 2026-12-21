@@ -118,8 +118,9 @@
   --strip:linear-gradient(90deg,var(--ravi) 0 25%,var(--lola) 25% 50%,var(--bento) 50% 75%,var(--teo) 75% 100%);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:Poppins,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
   font-size:16px;line-height:1.65;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,summary,input{min-height:44px}
@@ -770,6 +771,7 @@ h3{font-family:Poppins,Arial,sans-serif;font-weight:600;font-size:20px;line-heig
   box-shadow:0 12px 32px rgba(56,50,52,.10);
   width:100%;max-width:680px;aspect-ratio:210/297;margin:0 auto;
   padding:8%;position:relative;overflow:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
   container-type:inline-size;display:flex;flex-direction:column}
 .sheet h2{font-size:4.8cqw;line-height:1.22;margin-bottom:2.6cqw}
 .sheet p{font-size:2.55cqw;line-height:1.58;margin-bottom:2.1cqw}
@@ -2738,9 +2740,9 @@ document.getElementById("g-form").addEventListener("submit",e=>{
     '<div class="base-text">'+
       '<p class="base-eyebrow">Caça ao Tesouro Lumilu · Missão Natal</p>'+
       '<p class="base-title">Missão oficial do Natal</p>'+
-      '<p class="base-para">Para: '+N+", "+T+" "+oficial+"</p>"+
-      '<p class="base-body">Atenção, '+N+"! Um tesouro foi escondido "+(plural?"na casa de vocês":"na sua casa")+". Para acender a árvore de novo com muitos sorrisos, "+(plural?"sigam":"siga")+" as 10 pistas e "+(plural?"cumpram":"cumpra")+" as 10 missões "+(plural?"dos amigos de vocês":"dos seus amigos")+": Bento, Ravi, Lola e Téo.</p>"+
-      '<p class="base-body">Antes de começar, '+(plural?"escaneiem":"escaneie")+" o código com a ajuda de um adulto. Tem uma mensagem secreta esperando por "+(plural?"vocês":"você")+".</p>"+
+      '<p class="base-para"'+(nome.length>70?' style="font-size:2cqw"':nome.length>40?' style="font-size:2.2cqw"':'')+'>Para: '+N+", "+T+" "+oficial+"</p>"+
+      '<p class="base-body"'+(nome.length>70?' style="font-size:1.85cqw;line-height:1.6"':nome.length>40?' style="font-size:2cqw;line-height:1.65"':'')+'>Atenção, '+N+"! Um tesouro foi escondido "+(plural?"na casa de vocês":"na sua casa")+". Para acender a árvore de novo com muitos sorrisos, "+(plural?"sigam":"siga")+" as 10 pistas e "+(plural?"cumpram":"cumpra")+" as 10 missões "+(plural?"dos amigos de vocês":"dos seus amigos")+": Bento, Ravi, Lola e Téo.</p>"+
+      '<p class="base-body"'+(nome.length>70?' style="font-size:1.85cqw;line-height:1.6"':nome.length>40?' style="font-size:2cqw;line-height:1.65"':'')+'>Antes de começar, '+(plural?"escaneiem":"escaneie")+" o código com a ajuda de um adulto. Tem uma mensagem secreta esperando por "+(plural?"vocês":"você")+".</p>"+
     "</div>"+
     '<div class="qr-wrap"><div class="qr-slot" id="qr-code" aria-label="QR code da mensagem secreta"></div>'+
     '<p class="qr-caption"><strong>Mensagem especial</strong><br>aponte a câmera</p></div>'+
@@ -2802,8 +2804,8 @@ function folhaEmBranco(canvas){
     return coloridos<12;
   }catch(e){return false;}
 }
-async function capturarFolha(clone){
-  const opcoesBase={width:680,height:961.43,scale:1654/680,
+async function capturarFolha(clone,largura,altura){
+  const opcoesBase={width:largura,height:altura,scale:1654/680,
     backgroundColor:"#ffffff",type:"image/jpeg",quality:.97,timeout:30000};
   let ultimoErro=null;
   for(const extras of [{},{font:false}]){
@@ -2841,7 +2843,25 @@ function montarPdf(paginas){
   objeto(2,"<< /Type /Pages /Kids ["+filhos+"] /Count "+paginas.length+" >>");
   paginas.forEach((pagina,i)=>{
     const paginaNumero=3+i*3, conteudoNumero=paginaNumero+1, imagemNumero=paginaNumero+2;
-    const comando="q 595.28 0 0 841.89 0 0 cm /Im"+i+" Do Q\n";
+    /* Folha na proporção A4 ocupa a página inteira. Se algum
+       navegador deixar o conteúdo mais alto ou mais largo, a imagem
+       entra reduzida proporcionalmente, centrada e com margem
+       segura, para nunca cortar texto nem desenho. */
+    const proporcaoA4=595.28/841.89;
+    const proporcaoFolha=pagina.largura/pagina.altura;
+    let larguraImagem=595.28, alturaImagem=841.89, x=0, y=0;
+    if(Math.abs(proporcaoFolha-proporcaoA4)/proporcaoA4>.002){
+      const margem=18;
+      const escala=Math.min((595.28-margem*2)/pagina.largura,
+        (841.89-margem*2)/pagina.altura);
+      larguraImagem=pagina.largura*escala;
+      alturaImagem=pagina.altura*escala;
+      x=(595.28-larguraImagem)/2;
+      y=(841.89-alturaImagem)/2;
+    }
+    const comando="q "+larguraImagem.toFixed(2)+" 0 0 "+
+      alturaImagem.toFixed(2)+" "+x.toFixed(2)+" "+y.toFixed(2)+
+      " cm /Im"+i+" Do Q\n";
     objeto(paginaNumero,"<< /Type /Page /Parent 2 0 R "+
       "/MediaBox [0 0 595.28 841.89] "+
       "/Resources << /XObject << /Im"+i+" "+imagemNumero+" 0 R >> >> "+
@@ -2904,15 +2924,38 @@ async function baixarPdf(){
     for(const folha of folhas){
       const clone=folha.cloneNode(true);
       clone.querySelectorAll(".qr-slot canvas").forEach(canvas=>canvas.remove());
-      clone.style.cssText+=";width:680px;height:961.43px;max-width:none;"+
-        "margin:0;border:none;border-radius:0;box-shadow:none;aspect-ratio:auto";
+      /* Não travar a altura antes de medir: no Safari do iPhone o
+         texto pode ficar maior e a folha precisa crescer na captura
+         para depois caber inteira, reduzida, na página A4. */
+      clone.style.cssText+=";width:680px;height:auto;min-height:961.43px;"+
+        "max-width:none;margin:0;border:none;border-radius:0;"+
+        "box-shadow:none;aspect-ratio:auto;overflow:visible;"+
+        "-webkit-text-size-adjust:100%;text-size-adjust:100%";
+      palco.style.width="680px";
       palco.innerHTML="";
       palco.appendChild(clone);
       await Promise.all(Array.from(clone.querySelectorAll("img")).map(img=>
         img.decode?img.decode().catch(()=>{}):Promise.resolve()));
       await new Promise(resolve=>requestAnimationFrame(
         ()=>requestAnimationFrame(resolve)));
-      const canvas=await capturarFolha(clone);
+      const retangulo=clone.getBoundingClientRect();
+      let conteudoDireita=retangulo.width;
+      let conteudoBaixo=retangulo.height;
+      clone.querySelectorAll("*").forEach(el=>{
+        const r=el.getBoundingClientRect();
+        if(r.width||r.height){
+          conteudoDireita=Math.max(conteudoDireita,r.right-retangulo.left);
+          conteudoBaixo=Math.max(conteudoBaixo,r.bottom-retangulo.top);
+        }
+      });
+      const larguraFolha=Math.ceil(Math.max(680,clone.scrollWidth,conteudoDireita));
+      const alturaFolha=Math.ceil(Math.max(961.43,clone.scrollHeight,conteudoBaixo));
+      clone.style.width=larguraFolha+"px";
+      clone.style.height=alturaFolha+"px";
+      palco.style.width=larguraFolha+"px";
+      await new Promise(resolve=>requestAnimationFrame(
+        ()=>requestAnimationFrame(resolve)));
+      const canvas=await capturarFolha(clone,larguraFolha,alturaFolha);
       const jpeg=await new Promise((resolve,reject)=>{
         canvas.toBlob(blob=>blob?resolve(blob):
           reject(new Error("Não foi possível preparar a página do PDF.")),
