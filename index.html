@@ -1,12 +1,97 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-route="vendas">
 <head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5HXXRQL2DY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5HXXRQL2DY');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
-<title>Caça ao Tesouro Lumilu · Missão Natal</title>
-<meta name="description" content="Uma caça ao tesouro pela sua própria casa, com o nome da sua criança: história, 10 cartões de pistas e missões, mensagem especial do Bento em QR Code e certificado com medalha. Para crianças de 3 a 6 anos.">
+<title>Caça ao tesouro de Natal para crianças em casa | Lumilu</title>
+<meta name="description" content="Brincadeira de Natal em casa para crianças de 3 a 6 anos: caça ao tesouro de Natal personalizada com o nome da sua criança, com pistas prontas para imprimir, 10 cartões, mensagem do Bento em QR Code e certificado com medalha.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Lumilu">
+<meta property="og:title" content="Caça ao tesouro de Natal para crianças em casa | Lumilu">
+<meta property="og:description" content="Brincadeira de Natal em casa para crianças de 3 a 6 anos: caça ao tesouro de Natal personalizada com o nome da sua criança, com pistas prontas para imprimir, 10 cartões, mensagem do Bento em QR Code e certificado com medalha.">
+<meta property="og:url" content="https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/">
+<meta property="og:image" content="https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/og-missao-natal.webp">
+<meta property="og:image:alt" content="Bento, o urso inventor da Lumilu, sentado enrolado nas luzes de Natal, tentando se soltar e sorrindo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caça ao tesouro de Natal para crianças em casa | Lumilu">
+<meta name="twitter:description" content="Brincadeira de Natal em casa para crianças de 3 a 6 anos: caça ao tesouro de Natal personalizada com o nome da sua criança, com pistas prontas para imprimir, 10 cartões, mensagem do Bento em QR Code e certificado com medalha.">
+<meta name="twitter:image" content="https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/og-missao-natal.webp">
+<meta name="twitter:image:alt" content="Bento, o urso inventor da Lumilu, sentado enrolado nas luzes de Natal, tentando se soltar e sorrindo">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Caça ao Tesouro Lumilu Missão Natal",
+  "description": "Brincadeira de Natal em casa para crianças de 3 a 6 anos: caça ao tesouro de Natal personalizada com o nome da sua criança, com pistas prontas para imprimir, 10 cartões, mensagem do Bento em QR Code e certificado com medalha.",
+  "image": "https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/og-missao-natal.webp",
+  "brand": {
+    "@type": "Brand",
+    "name": "Lumilu"
+  },
+  "url": "https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://studiomagioh.github.io/caca-ao-tesouro-missao-natal/",
+    "priceCurrency": "BRL",
+    "price": "19.90",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como fazer uma caça ao tesouro de Natal em casa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É uma caça ao tesouro para imprimir, para fazer em casa, sem você precisar inventar as pistas. Personalize com o nome da sua criança, baixe o PDF, imprima os 10 cartões e esconda cada um no lugar indicado. Depois, entregue o primeiro cartão em mãos, leiam a história, ouçam a mensagem do Bento no QR Code e sigam as pistas até o tesouro embaixo da árvore de Natal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Para qual idade é indicada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para crianças de 3 a 6 anos. As missões são simples e você pode acompanhar toda a brincadeira."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Precisa imprimir a caça ao tesouro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O material é um PDF para imprimir, com os 10 cartões, a carta da missão e o certificado de cada criança. Você pode imprimir em casa, em uma papelaria ou em uma gráfica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto tempo leva para preparar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cerca de 10 minutos para personalizar, imprimir, recortar e esconder os cartões. A brincadeira dura de 30 a 45 minutos, no ritmo da sua criança."
+      }
+    }
+  ]
+}
+</script>
 <script>
 (function(){
   /* O gerador abre só pelo código próprio desta missão, entregue na
@@ -1298,7 +1383,7 @@ html[data-route="reembolso"] #panel-reembolso{display:block!important}
         <h1>Caça ao Tesouro</h1>
         <span class="badge">MISSÃO NATAL</span>
         <p class="lead">Uma caça ao tesouro pela sua própria casa, com o <span class="mark">nome da sua criança</span>.</p>
-        <p class="support">História personalizada, 10 cartões de pistas e missões, mensagem secreta em QR code e um certificado para cada criança no final. Tudo pronto para imprimir e brincar em casa.</p>
+        <p class="support">História personalizada, 10 cartões com pistas prontas e missões, mensagem secreta em QR code e um certificado para cada criança no final. Uma brincadeira de Natal em casa, pronta para imprimir e fazer dentro de casa.</p>
         <a class="cta" href="https://pay.hotmart.com/G109097497D" target="_blank" rel="noopener">Começar a aventura · R$ 19,90</a>
         <ul class="quick" aria-label="Benefícios rápidos">
           <li>Irmãos participam juntos, sem pagar outra caça ao tesouro</li>
@@ -1331,7 +1416,7 @@ html[data-route="reembolso"] #panel-reembolso{display:block!important}
       <div class="card benefit-card">
         <span class="benefit-icon natal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span>
         <h3>Sem trabalho extra para você</h3>
-        <p>A história, as pistas e as missões já vêm preparadas. Você só personaliza, imprime e esconde os cartões nos lugares indicados.</p>
+        <p>A história, as pistas prontas e as missões já vêm preparadas. Você só personaliza, imprime e esconde os cartões nos lugares indicados.</p>
       </div>
       <div class="card benefit-card">
         <span class="benefit-icon bento" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8v13"/><path d="M12 8c-1.6-3.2-6.2-3.6-6.2-.6C5.8 9.6 9 8 12 8zm0 0c1.6-3.2 6.2-3.6 6.2-.6C18.2 9.6 15 8 12 8z"/></svg></span>
@@ -1651,9 +1736,11 @@ html[data-route="reembolso"] #panel-reembolso{display:block!important}
 
   <section class="wrap" id="perguntas">
     <h2 class="title">Perguntas frequentes</h2>
+        <details><summary>Como fazer uma caça ao tesouro de Natal em casa?</summary><p>É uma caça ao tesouro para imprimir, para fazer em casa, sem você precisar inventar as pistas. Personalize com o nome da sua criança, baixe o PDF, imprima os 10 cartões e esconda cada um no lugar indicado. Depois, entregue o primeiro cartão em mãos, leiam a história, ouçam a mensagem do Bento no QR Code e sigam as pistas até o tesouro embaixo da árvore de Natal.</p></details>
     <details><summary>Para qual idade é indicada?</summary><p>Para crianças de 3 a 6 anos. As missões são simples e você pode acompanhar toda a brincadeira.</p></details>
     <details><summary>Como recebo a caça ao tesouro?</summary><p>Após a confirmação do pagamento na Hotmart, você recebe o acesso ao gerador: personaliza com o nome da sua criança e baixa o PDF na hora.</p></details>
-    <details><summary>Preciso de impressora em casa?</summary><p>Não. Você pode imprimir em casa, em uma papelaria ou em uma gráfica.</p></details>
+    <details><summary>Precisa imprimir a caça ao tesouro?</summary><p>Sim. O material é um PDF para imprimir, com os 10 cartões, a carta da missão e o certificado de cada criança. Você pode imprimir em casa, em uma papelaria ou em uma gráfica.</p></details>
+    <details><summary>Quanto tempo leva para preparar?</summary><p>Cerca de 10 minutos para personalizar, imprimir, recortar e esconder os cartões. A brincadeira dura de 30 a 45 minutos, no ritmo da sua criança.</p></details>
     <details><summary>Errei o nome, e agora?</summary><p>Sem problema. Volte ao gerador, corrija o nome e gere a caça ao tesouro novamente antes de imprimir. Confira a escrita com calma, porque é esse nome que aparece na história, na carta e no certificado de cada criança.</p></details>
     <details><summary>Posso imprimir de novo?</summary><p>Pode. O arquivo fica com você: se um cartão rasgar, se perder ou se quiser repetir a brincadeira em outro dia, é só imprimir novamente.</p></details>
     <details><summary>Irmãos podem participar?</summary><p>Sim. Você personaliza com o nome de cada criança e todos brincam juntos na mesma aventura. Cada criança recebe o seu próprio certificado no final.</p></details>
